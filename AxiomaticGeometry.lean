@@ -1,1 +1,7 @@
 import AxiomaticGeometry.Incidence
+import AxiomaticGeometry.Incidence.Parallel
+import AxiomaticGeometry.Incidence.Iso
+import AxiomaticGeometry.Incidence.Models.TwoSubset
+import AxiomaticGeometry.Incidence.Models.FivePoint
+import AxiomaticGeometry.Incidence.Models.ThreePoint
+import AxiomaticGeometry.Incidence.Independence
