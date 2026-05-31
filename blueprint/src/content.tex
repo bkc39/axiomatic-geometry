@@ -37,3 +37,160 @@ this foundation in later chapters.
   $Q$. Both $\ell_1$ and $\ell_2$ pass through $P$ and $Q$, so by uniqueness they
   must coincide.
 \end{proof}
+
+\begin{proposition}[Two lines meet in at most one point]
+  \label{prop:two-lines-meet-once}
+  \lean{AxiomaticGeometry.IncidenceGeometry.eq_of_two_common_points}
+  \uses{def:incidence-geometry, thm:line-unique}
+  Two distinct lines have at most one point in common: if $P$ and $Q$ both lie on
+  each of the distinct lines $\ell_1$ and $\ell_2$, then $P = Q$.
+\end{proposition}
+
+\begin{proof}
+  \uses{thm:line-unique}
+  Suppose $P \neq Q$. By (I1) the line through $P$ and $Q$ is unique, so the two
+  lines $\ell_1$ and $\ell_2$ through $P$ and $Q$ coincide, contradicting
+  $\ell_1 \neq \ell_2$. Hence $P = Q$.
+\end{proof}
+
+\section{Parallelism and Playfair's axiom}
+
+\begin{definition}[Parallel lines]
+  \label{def:parallel}
+  \lean{AxiomaticGeometry.IncidenceGeometry.Parallel}
+  \uses{def:incidence-geometry}
+  Two lines are \emph{parallel} if they are equal or have no point in common. In
+  particular every line is parallel to itself.
+\end{definition}
+
+\begin{lemma}[Parallelism is reflexive and symmetric]
+  \label{lem:parallel-refl-symm}
+  \lean{AxiomaticGeometry.IncidenceGeometry.Parallel.refl, AxiomaticGeometry.IncidenceGeometry.Parallel.symm}
+  \uses{def:parallel}
+  Every line is parallel to itself, and if $\ell$ is parallel to $m$ then $m$ is
+  parallel to $\ell$. (Parallelism is \emph{not} transitive in general.)
+\end{lemma}
+
+\begin{proof}
+  \uses{def:parallel}
+  Reflexivity is immediate from the ``equal'' disjunct. For symmetry, equality is
+  symmetric and ``having no common point'' is a symmetric relation between the two
+  lines.
+\end{proof}
+
+\begin{definition}[Playfair's axiom (P)]
+  \label{def:playfair}
+  \lean{AxiomaticGeometry.Playfair}
+  \uses{def:parallel}
+  An incidence geometry satisfies \emph{Playfair's axiom} (P) if for each point $A$
+  and each line $\ell$ there is at most one line through $A$ parallel to $\ell$.
+  This is a property a geometry may or may not have; it is not part of the
+  definition of an incidence geometry.
+\end{definition}
+
+\begin{theorem}[Under Playfair, parallelism is transitive]
+  \label{thm:playfair-parallel-trans}
+  \lean{AxiomaticGeometry.Playfair.parallel_trans}
+  \uses{def:playfair}
+  If an incidence geometry satisfies Playfair's axiom (P), then parallelism is
+  transitive, hence an equivalence relation on lines.
+\end{theorem}
+
+\begin{proof}
+  \uses{def:playfair, lem:parallel-refl-symm}
+  Suppose $\ell \parallel m$ and $m \parallel n$ but $\ell$ and $n$ were not
+  parallel, so they meet in a point $A$. Then both $\ell$ and $n$ pass through $A$
+  and are parallel to $m$, so by (P) they coincide, hence are parallel,
+  contradiction.
+\end{proof}
+
+\section{Models of incidence geometry}
+
+\begin{definition}[Pair-set model]
+  \label{def:two-subset-model}
+  \lean{AxiomaticGeometry.TwoSubset}
+  \uses{def:incidence-geometry}
+  For a finite set of points, take the lines to be the two-element subsets of the
+  points, with incidence given by membership. This is the common shape of the small
+  finite models below.
+\end{definition}
+
+\begin{example}[The three-point geometry]
+  \label{ex:three-point}
+  \lean{AxiomaticGeometry.ThreePoint.instIncidenceGeometry}
+  \uses{def:two-subset-model, def:playfair}
+  Let the points be $\{A, B, C\}$ and the lines be $\{A,B\}$, $\{A,C\}$, $\{B,C\}$.
+  This is an incidence geometry, and it satisfies Playfair's axiom (P) vacuously,
+  since there are no distinct parallel lines.
+\end{example}
+
+\begin{example}[The five-point geometry]
+  \label{ex:five-point}
+  \lean{AxiomaticGeometry.FivePoint.instIncidenceGeometry}
+  \uses{def:two-subset-model, def:playfair}
+  Let the points be five points and the lines be all ten two-point subsets. This is
+  an incidence geometry that does \emph{not} satisfy Playfair's axiom: through a
+  point $A$ off a line $\ell$ there are two distinct lines parallel to $\ell$.
+\end{example}
+
+\section{Isomorphisms and automorphisms}
+
+\begin{definition}[Isomorphism of incidence geometries]
+  \label{def:incidence-iso}
+  \lean{AxiomaticGeometry.IncidenceIso}
+  \uses{def:incidence-geometry}
+  An \emph{isomorphism} between two incidence geometries is a bijection on points
+  together with a bijection on lines that preserves and reflects the incidence
+  relation: $P$ lies on $\ell$ if and only if its image lies on the image of
+  $\ell$.
+\end{definition}
+
+\begin{definition}[Automorphism group]
+  \label{def:incidence-aut}
+  \lean{AxiomaticGeometry.IncidenceAut}
+  \uses{def:incidence-iso}
+  An \emph{automorphism} of an incidence geometry is an isomorphism of the geometry
+  with itself. Automorphisms form a group under composition.
+\end{definition}
+
+\begin{theorem}[The three-point geometry is categorical]
+  \label{thm:three-point-categorical}
+  \lean{AxiomaticGeometry.ThreePoint.categorical}
+  \uses{ex:three-point, def:incidence-iso}
+  Any incidence geometry with exactly three points is isomorphic to the standard
+  three-point geometry.
+\end{theorem}
+
+\begin{proof}
+  \uses{ex:three-point, def:incidence-iso}
+  With three noncollinear points (I3) and (I1)--(I2), the lines are exactly the
+  three two-point subsets. Any bijection of the three points onto $\{A,B,C\}$ then
+  carries lines to lines, giving an isomorphism.
+\end{proof}
+
+\begin{theorem}[Automorphisms of the three-point geometry form $S_3$]
+  \label{thm:three-point-aut-S3}
+  \lean{AxiomaticGeometry.ThreePoint.autEquivPerm}
+  \uses{thm:three-point-categorical, def:incidence-aut}
+  The automorphism group of the three-point geometry is isomorphic to the symmetric
+  group $S_3$: every permutation of the three points is an automorphism.
+\end{theorem}
+
+\section{Independence of the axioms}
+
+\begin{proposition}[Independence of (I1), (I2), (I3), (P)]
+  \label{prop:axioms-independent}
+  \lean{AxiomaticGeometry.Independence.axioms_independent}
+  \uses{def:playfair, ex:five-point}
+  The axioms (I1), (I2), (I3), and Playfair's axiom (P) are independent of each
+  other: for each one there is a model in which it fails while the other three
+  hold.
+\end{proposition}
+
+\begin{proof}
+  \uses{ex:five-point}
+  The five-point geometry satisfies (I1)--(I3) but not (P). Three points with no
+  lines satisfy (I2), (I3), (P) but not (I1). Three points with a one-point line
+  added satisfy (I1), (I3), (P) but not (I2). Three collinear points (a single line
+  through all of them) satisfy (I1), (I2), (P) but not (I3).
+\end{proof}
