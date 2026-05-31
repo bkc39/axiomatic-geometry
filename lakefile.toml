@@ -1,0 +1,21 @@
+name = "axiomaticgeometry"
+version = "0.1.0"
+defaultTargets = ["AxiomaticGeometry"]
+lintDriver = "batteries/runLinter"
+testDriver = "AxiomaticGeometryTest"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+
+[[lean_lib]]
+name = "AxiomaticGeometry"
+
+[[lean_exe]]
+name = "AxiomaticGeometryTest"
+root = "AxiomaticGeometryTest"

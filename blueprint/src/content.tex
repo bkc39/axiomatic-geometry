@@ -1,0 +1,39 @@
+\chapter{Incidence geometry}
+
+This chapter lays the first stone of the project: the notion of an \emph{incidence
+geometry} in the sense of Hilbert. It fixes a type of points, a type of lines, and
+an incidence relation, subject to Hilbert's three incidence axioms. Order,
+congruence, and ultimately the theory of Hilbert planes will be layered on top of
+this foundation in later chapters.
+
+\begin{definition}[Incidence geometry]
+  \label{def:incidence-geometry}
+  \lean{AxiomaticGeometry.IncidenceGeometry}
+  \leanok
+  An \emph{incidence geometry} consists of a set of \emph{points}, a set of
+  \emph{lines}, and an incidence relation ``$P$ lies on $\ell$'' between points and
+  lines, satisfying:
+  \begin{enumerate}
+    \item[(I1)] For any two distinct points $P$ and $Q$ there is a unique line
+      $\ell$ such that both $P$ and $Q$ lie on $\ell$.
+    \item[(I2)] Every line contains at least two distinct points.
+    \item[(I3)] There exist three points that do not all lie on one line.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Two points determine a line]
+  \label{thm:line-unique}
+  \lean{AxiomaticGeometry.IncidenceGeometry.line_unique}
+  \leanok
+  \uses{def:incidence-geometry}
+  Let $P$ and $Q$ be distinct points. If both lines $\ell_1$ and $\ell_2$ pass
+  through $P$ and $Q$, then $\ell_1 = \ell_2$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{def:incidence-geometry}
+  By axiom (I1) there is a \emph{unique} line through the distinct points $P$ and
+  $Q$. Both $\ell_1$ and $\ell_2$ pass through $P$ and $Q$, so by uniqueness they
+  must coincide.
+\end{proof}
